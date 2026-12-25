@@ -110,10 +110,111 @@ section.audience .section-heading h2{font-size:min(28px,calc((100vw - 40px) * 0.
 .worksheet-stage .worksheet-cell p{font-size:9px}
 }
 @media(min-width:601px){.hero h1>.h1-black,.hero h1>span:not(.h1-black){display:block}}
-/* Headline: two lines on desktop, wider than the copy column so it stays large */
+/* Headline: two lines on desktop, with clear space on both sides */
 @media(max-width:600px){.hero h1{font-size:min(44px,calc((100vw - 40px) * 0.085))}}
 @media(min-width:601px){.hero h1{font-size:min(46px,5.5vw)}}
-@media(min-width:1000px){.hero h1{--h1-width:min(1240px,calc(100vw - 48px));width:var(--h1-width);margin-inline:calc(50% - var(--h1-width) / 2);font-size:calc(var(--h1-width) / 29);white-space:nowrap}}
+@media(min-width:1000px){.hero h1{--h1-width:min(1040px,calc(100vw - 140px));width:var(--h1-width);margin-inline:calc(50% - var(--h1-width) / 2);font-size:calc(var(--h1-width) / 29);white-space:nowrap}}
 .hero .badge{text-wrap:balance}
 .hero-copy .hero-note{max-width:620px;margin:26px auto 0;font-size:18px;font-weight:700;line-height:1.8;color:var(--ink);text-wrap:balance}
 @media(max-width:600px){.hero-copy .hero-note{font-size:15px;margin-top:20px}}
+
+/* Problem cards: a small drawing per problem, closed by a dark key message */
+.problem-grid{gap:20px;border:0}
+.problem-grid>.problem-card:nth-child(n){display:flex;flex-direction:column;padding:0;overflow:hidden;background:#fff;border:1px solid var(--line)!important;border-radius:20px;box-shadow:0 14px 30px -26px #6b532c80;transition:transform .25s,box-shadow .25s,border-color .25s}
+.problem-grid>.problem-card:hover{transform:translateY(-4px);border-color:#d3bd97!important;box-shadow:0 22px 36px -24px #6b532c99}
+.problem-art{position:relative;padding:18px 16px 12px;background:linear-gradient(160deg,#fbf6ec,#f3ebdd);border-bottom:1px solid var(--line)}
+.problem-visual{display:block;width:100%;max-width:340px;height:auto;margin:auto}
+.problem-visual text{font-size:12px;fill:#5f574b;text-anchor:middle}
+.problem-visual .pv-strong{font-weight:700;fill:var(--ink)}
+.problem-visual .pv-on-gold{font-size:14px;font-weight:700;fill:#fff}
+.problem-visual .pv-big{font-size:22px}
+.problem-visual .pv-question{font-size:15px;font-weight:700;fill:#a07c43}
+.pv-gold{fill:#b18c52}.pv-coin-edge{fill:#8f6e3b}
+.pv-card{fill:#fff;stroke:#e0d5c2}
+.pv-pale{fill:#eaddc5}
+.pv-ghost{fill:#fff9;stroke:#c9b48e;stroke-dasharray:3 3}
+.pv-empty{fill:#faf6ee;stroke:#c9b48e;stroke-dasharray:3 3}
+.pv-person{fill:#b9a987}.pv-person-bg{fill:#c9b999}
+.pv-dash{fill:none;stroke:#b9a27a;stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round}
+.pv-soft-line{fill:none;stroke:#e3d9c8;stroke-width:3;stroke-linecap:round}
+.pv-white-line{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.problem-copy{padding:24px 24px 28px}
+.problem-copy h3{font-size:19px;font-weight:700;line-height:1.55;margin-bottom:10px}
+.problem-copy p{font-size:15px;line-height:1.85}
+.problem-insight{gap:22px;padding:34px 32px;border-radius:20px;background:var(--section-gradient);border:1px solid #554d3f}
+.problem-insight p{font-size:23px;font-weight:700;line-height:1.75;color:#fbfaf7}
+.problem-insight strong{font-weight:900;color:#dcbf8c}
+.insight-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--button-gradient);color:#1f1d1a}
+@media(max-width:600px){
+.problem-grid{gap:16px}
+.problem-copy{padding:20px 20px 24px}
+.problem-copy h3{font-size:18px}
+.problem-insight{padding:28px 24px;gap:18px}
+.problem-insight p{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.problem-grid>.problem-card:hover{transform:none}}
+
+/* Touch targets on phones and small tablets */
+@media(max-width:850px){
+.menu-toggle{min-width:44px;min-height:44px;display:grid;place-items:center}
+.navbar .brand,footer .brand{min-height:44px}
+.footer-top nav{gap:0 24px;font-size:14px}
+.footer-top nav a{display:inline-flex;align-items:center;min-height:44px}
+}
+/* Phones: readable text everywhere, and a hero board that stacks instead of overlapping */
+@media(max-width:600px){
+.hero .badge,.final-cta .badge{font-size:12px;line-height:1.6}
+.section-heading .eyebrow,.eyebrow,.worksheet-top .eyebrow{font-size:12px}
+.hero-description{font-size:16px;line-height:1.85}
+.hero-secondary{font-size:14px;line-height:1.85}
+.hero .support,.final-cta .support{font-size:12.5px;line-height:1.7}
+.hero .course-facts,.how-panel .course-facts{font-size:12px;gap:8px 12px;justify-content:center}
+.hero .course-facts>span+span{padding-right:12px}
+.hero-tail{font-size:12px;z-index:1;margin-top:28px}
+.vsl-topline{font-size:11.5px}.vsl-coming{font-size:11.5px}
+.vsl-cover-copy p{font-size:12px}.vsl-bottomline{font-size:11.5px}
+.hero .board-stage{height:auto;display:grid;gap:14px;max-width:none}
+.board-stage .main-board,.board-stage .action-card{position:static;width:100%;transform:none;inset:auto}
+.board-stage .channel-card,.board-stage .results-card,.board-stage .board-orbit,.board-toolbar .board-save{display:none}
+.board-heading{font-size:17px}.board-header .tiny-pill{font-size:11.5px}
+.board-toolbar{font-size:12.5px}
+.board-grid{grid-template-columns:1fr 1fr}
+.board-cell{padding:12px 10px;min-width:0}
+.board-cell .cell-heading{font-size:12.5px}.board-cell .cell-heading small{display:none}
+.board-cell>p{font-size:12px;line-height:1.7}
+.board-cell .board-field-detail{font-size:11.5px;flex-wrap:wrap}
+.board-cell .message-preview{font-size:11.5px}
+.board-bottom{font-size:11.5px;flex-wrap:wrap;gap:4px 12px}
+.board-stage .action-card{padding:14px}
+.action-card h3{font-size:14px}.action-card p{font-size:12.5px}
+.problem-art .module-number,.module-art .module-number{font-size:11.5px}
+.module-art svg text{font-size:12.5px}
+.module-copy p,.steps p,.plan-list .plan-stage-items article p,.audience-list p,.final-cta>p{font-size:15px;line-height:1.85}
+.framework-center span,.framework-node>span{font-size:11.5px}
+.comparison-label>span{font-size:12px}
+.comparison .before{padding-bottom:46px}
+.worksheet{transform:none}
+.worksheet-top .sheet-page{font-size:11.5px}
+.worksheet-stage .worksheet-stage-title{font-size:14px}.worksheet-stage-title>span{font-size:11.5px}
+.worksheet-stage .worksheet-cell{padding:12px 8px}
+.worksheet-stage .worksheet-cell h4{font-size:13px}
+.worksheet-stage .worksheet-cell p,.worksheet-stage .sheet-number{display:none}
+.worksheet-action,.worksheet-action .sheet-action-prompt{font-size:12.5px}
+.worksheet-note{font-size:13px}
+.plan-list article>span{font-size:12px}
+.plan-list .plan-stage-items h5{font-size:16px}
+.how-panel .how-description,.how-panel .gold-learning-line{font-size:14px}
+.step-marker>span{font-size:11.5px}
+.portrait-signature small{font-size:12px}
+.faq-section .section-heading h2{text-align:start}
+.button,.how-panel .button,.final-cta .button{font-size:15px;min-height:48px;line-height:1.6}
+.final-cta .button{white-space:normal;padding:12px 16px}
+.copyright{font-size:12px}
+}
+@media(max-width:374px){
+.board-header .tiny-pill{display:none}
+.hero .course-facts>span+span{border:0;padding-right:0}
+.problem-visual text{font-size:14px}.module-art svg text{font-size:14px}
+.final-cta .button{font-size:14px}
+}
+.section-cta{display:flex;justify-content:center;margin-top:28px}
