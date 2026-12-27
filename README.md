@@ -1,4 +1,4 @@
-# التسويق ببساطة — Taswiq Bebasata
+# التسويق من الفهم إلى التطبيق — Taswiq Bebasata
 
 Landing page arabe RTL de la formation d’Omar Al-Asbali. Nouveau projet indépendant du site hôtelier.
 
