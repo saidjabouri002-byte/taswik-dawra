@@ -43,7 +43,7 @@ export function ProblemVisual({ kind }: { kind: number }) {
           <rect x={27 + i * 86} y="42" width="74" height="80" rx="11" className="pv-card" />
           <circle cx={64 + i * 86} cy="42" r="18" className={i === 1 ? 'pv-gold' : 'pv-person-bg'} />
           <circle cx={64 + i * 86} cy="37" r="5" fill="#fff" /><path d={`M${54 + i * 86} 52q10-14 20 0`} className="pv-white-line" />
-          <text x={64 + i * 86} y="83">{['المؤشر', 'الهدف', 'المهمة'][i]}</text>
+          <text x={64 + i * 86} y="83">{['الأولوية', 'الهدف', 'المهمة'][i]}</text>
           <rect x={41 + i * 86} y="93" width="46" height="16" rx="5" className="pv-empty" />
         </g>)}
       </>}
